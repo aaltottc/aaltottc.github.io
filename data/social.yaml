@@ -4,17 +4,17 @@
   weight: 10
   ctaKey: social.ctaTelegram
 - name: Instagram
-  url: "#"
+  url: "https://www.instagram.com/aaltottclub/"
   icon: "fa-brands fa-instagram"
   weight: 20
   ctaKey: social.ctaInstagram
 - name: Email
-  url: "mailto:board@aaltottc.fi"
+  url: "mailto:aaltottclub@gmail.com"
   icon: "fa-solid fa-envelope"
   weight: 30
   ctaKey: social.ctaEmail
 - name: Membership
-  url: "#"
+  url: "https://forms.gle/ZZjBL7ptSqrHbh1h8"
   icon: "fa-solid fa-table-tennis-paddle-ball"
   weight: 40
   ctaKey: social.ctaMembership
