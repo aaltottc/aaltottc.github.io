@@ -1,0 +1,103 @@
+- id: nav.label
+  translation: Main navigation
+- id: site.description
+  translation: Aalto Table Tennis Club events, updates, membership and contact information.
+- id: nav.language
+  translation: Language
+- id: nav.about
+  translation: About
+- id: nav.aboutJoin
+  translation: About & Join
+- id: nav.events
+  translation: Events
+- id: events.title
+  translation: Events & Updates
+- id: events.viewAll
+  translation: View all events
+- id: nav.contact
+  translation: Contact
+- id: nav.partners
+  translation: Partners
+- id: social.join
+  translation: Join us
+- id: social.links
+  translation: Social media links
+- id: social.ctaTelegram
+  translation: Join our Telegram group
+- id: social.ctaInstagram
+  translation: Follow us on Instagram
+- id: social.ctaEmail
+  translation: Email us
+- id: social.ctaMembership
+  translation: Become a member
+- id: theme.switchToDark
+  translation: Switch to dark mode
+- id: theme.switchToLight
+  translation: Switch to light mode
+- id: menu.open
+  translation: Open menu
+- id: menu.close
+  translation: Close menu
+- id: skip
+  translation: Skip to content
+- id: about.title
+  translation: Table tennis for everyone at Aalto
+- id: about.lead
+  translation: Aalto Table Tennis Club ry (ATTC) is a student sports association at Aalto University that brings together students, alumni, and staff interested in table tennis. Our goal is to grow the table tennis culture on campus and make it easy for anyone to join in. The Club was just founded in 2026!
+- id: about.point1.title
+  translation: Everyone is welcome
+- id: about.point1.text
+  translation: Everyone is welcome to our events regardless of level!
+- id: about.point2.title
+  translation: Weekly games 
+- id: about.point2.text
+  translation: We meet every week to play together and improve!
+- id: about.point3.title
+  translation: Tournaments and events 
+- id: about.point3.text
+  translation: We also plan to host competitions and other table tennis events!
+- id: faq.title
+  translation: Questions
+- id: faq.beginner.question
+  translation: I've never played. Can I still come?
+- id: faq.beginner.answer
+  translation: Yes! Everyone is welcome regardless of skill level.
+- id: faq.racket.question
+  translation: Do I need my own racket?
+- id: faq.racket.answer
+  translation: No. We have rackets available to borrow at every session!
+- id: faq.membership.question
+  translation: Can I join?
+- id: faq.membership.answer
+  translation: 'Yes! Everyone in the Aalto community is welcome. Students, staff, alumni and all Aalto minded people alike. Aalto University Student Union (AYY) members can join as Aalto members and everyone else as external members.'
+- id: faq.updates.question
+  translation: How do I join?
+- id: faq.updates.answer
+  translation: Join our Telegram group and become a member! Weekly sessions and events are announced on our telegram.
+- id: contact.title
+  translation: Contact
+- id: contact.lead
+  translation: Question for us? Reach the board directly.
+- id: board.chair
+  translation: Chair
+- id: board.viceChair
+  translation: Vice chair
+- id: board.treasurer
+  translation: Treasurer
+- id: partners.title
+  translation: Partner with us
+- id: partners.lead
+  translation: Interested in sponsoring ATTC? Get in touch to discuss sponsorship
+    terms and your brand.
+- id: partners.equipment
+  translation: Our equipment partner
+- id: partners.openSlot
+  translation: Your brand here?
+- id: partners.copy
+  translation: Copy
+- id: partners.copied
+  translation: Copied
+- id: footer.top
+  translation: Back to top
+- id: footer.rights
+  translation: Aalto Table Tennis Club

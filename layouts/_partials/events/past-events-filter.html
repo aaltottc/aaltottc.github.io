@@ -1,0 +1,12 @@
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const now = Date.now();
+
+  document.querySelectorAll(".card[data-event-date]").forEach((card) => {
+    const eventTime = Date.parse(card.dataset.eventDate);
+    if (!Number.isNaN(eventTime) && eventTime < now) {
+      card.classList.add("is-past-event");
+    }
+  });
+});
+</script>

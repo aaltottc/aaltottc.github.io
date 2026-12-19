@@ -1,0 +1,102 @@
+- id: nav.label
+  translation: Huvudnavigering
+- id: site.description
+  translation: Evenemang, nyheter, medlemskap och kontaktuppgifter för Aalto Table Tennis Club.
+- id: nav.language
+  translation: Språk
+- id: nav.about
+  translation: Om oss
+- id: nav.aboutJoin
+  translation: Gå med
+- id: nav.events
+  translation: Evenemang
+- id: events.title
+  translation: Evenemang och nyheter
+- id: events.viewAll
+  translation: Visa alla evenemang
+- id: nav.contact
+  translation: Kontakt
+- id: nav.partners
+  translation: Samarbeta
+- id: social.join
+  translation: Gå med
+- id: social.links
+  translation: Länkar till sociala medier
+- id: social.ctaTelegram
+  translation: Gå med i vår Telegramgrupp
+- id: social.ctaInstagram
+  translation: Följ oss på Instagram
+- id: social.ctaEmail
+  translation: Mejla oss
+- id: social.ctaMembership
+  translation: Bli medlem
+- id: theme.switchToDark
+  translation: Byt till mörkt läge
+- id: theme.switchToLight
+  translation: Byt till ljust läge
+- id: menu.open
+  translation: Öppna menyn
+- id: menu.close
+  translation: Stäng menyn
+- id: skip
+  translation: Hoppa till innehållet
+- id: about.title
+  translation: Bordtennis för alla på Aalto
+- id: about.lead
+  translation: Aalto Table Tennis Club rf (ATTC) är en studentidrottsförening vid Aalto-universitetet som samlar studerande, alumner och personal med intresse för bordtennis. Vårt mål är att utveckla bordtenniskulturen på campus och göra det enkelt för alla att vara med. Klubben grundades 2026!
+- id: about.point1.title
+  translation: Alla är välkomna
+- id: about.point1.text
+  translation: Alla är välkomna till våra evenemang oavsett nivå!
+- id: about.point2.title
+  translation: Spel varje vecka
+- id: about.point2.text
+  translation: Vi träffas varje vecka för att spela tillsammans och utvecklas!
+- id: about.point3.title
+  translation: Turneringar och evenemang
+- id: about.point3.text
+  translation: Vi planerar också tävlingar och andra bordtennisevenemang!
+- id: faq.title
+  translation: Frågor
+- id: faq.beginner.question
+  translation: Jag har aldrig spelat. Kan jag ändå komma?
+- id: faq.beginner.answer
+  translation: Ja! Alla är välkomna oavsett spelnivå.
+- id: faq.racket.question
+  translation: Behöver jag ett eget racket?
+- id: faq.racket.answer
+  translation: Nej. Vi har racket att låna ut vid varje speltillfälle!
+- id: faq.membership.question
+  translation: Kan jag gå med?
+- id: faq.membership.answer
+  translation: "Ja! Alla i Aaltogemenskapen är välkomna: studerande, personal, alumner och alla med Aaltoanknytning. Medlemmar i Aalto-universitetets studentkår (AYY) kan gå med som Aaltomedlemmar och övriga som externa medlemmar."
+- id: faq.updates.question
+  translation: Hur går jag med?
+- id: faq.updates.answer
+  translation: Gå med i vår Telegramgrupp och bli medlem! Information om veckans speltillfällen och evenemang publiceras på Telegram.
+- id: contact.title
+  translation: Kontakt
+- id: contact.lead
+  translation: Har du en fråga? Kontakta styrelsen direkt.
+- id: board.chair
+  translation: Ordförande
+- id: board.viceChair
+  translation: Vice ordförande
+- id: board.treasurer
+  translation: Kassör
+- id: partners.title
+  translation: Samarbeta med oss
+- id: partners.lead
+  translation: Är du intresserad av att sponsra ATTC? Kontakta oss för att diskutera sponsringsvillkor och ditt varumärke.
+- id: partners.equipment
+  translation: Vår utrustningspartner
+- id: partners.openSlot
+  translation: Ditt varumärke här?
+- id: partners.copy
+  translation: Kopiera
+- id: partners.copied
+  translation: Kopierat
+- id: footer.top
+  translation: Till toppen
+- id: footer.rights
+  translation: Aalto Table Tennis Club

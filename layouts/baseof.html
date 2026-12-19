@@ -1,0 +1,71 @@
+{{- $sass := resources.Get "scss/main.scss" -}}
+{{- $css := $sass | toCSS | minify | fingerprint -}}
+{{- $js := resources.Get "js/aaltottc.js" | minify | fingerprint -}}
+
+<!doctype html>
+<html lang="{{ site.Language.Lang | default "en-US" }}" data-theme="auto" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noimageindex">
+
+  <meta name="description" content="{{ .Description | default site.Params.description | default (i18n "site.description") }}">
+  <meta name="color-scheme" content="light dark">
+
+  {{ with site.Params.author.name }}
+    <meta name="author" content="{{ . }}">
+  {{ end }}
+
+  <title>
+    {{- if .IsHome -}}
+      {{ site.Title }}
+    {{- else -}}
+      {{ .Title }} | {{ site.Title }}
+    {{- end -}}
+  </title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/fontawesome.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/brands.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/solid.min.css">
+
+  <link
+    rel="stylesheet"
+    href="{{ $css.RelPermalink }}"
+    integrity="{{ $css.Data.Integrity }}"
+    crossorigin="anonymous"
+  >
+
+  {{ with .OutputFormats.Get "RSS" }}
+    {{ printf `<link rel="%s" type="%s" href="%s" title="%s">` .Rel .MediaType.Type .RelPermalink site.Title | safeHTML }}
+  {{ end }}
+</head>
+
+<body>
+  {{ partial "racket-sprite.html" . }}
+  {{ partial "header.html" . }}
+
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  {{ partial "footer.html" . }}
+
+  {{ if .IsHome }}
+    {{ $swiper := resources.Get "js/swiper-bundle.min.js" | minify | fingerprint }}
+    <script defer src="{{ $swiper.RelPermalink }}" integrity="{{ $swiper.Data.Integrity }}" crossorigin="anonymous"></script>
+  {{ end }}
+  <script
+    defer
+    src="{{ $js.RelPermalink }}"
+    integrity="{{ $js.Data.Integrity }}"
+    crossorigin="anonymous"
+  ></script>
+</body>
+</html>

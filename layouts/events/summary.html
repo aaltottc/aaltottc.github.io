@@ -1,0 +1,58 @@
+{{- $eventISO := "" -}}
+{{- if and (not .Params.recurring) .Params.event_date -}}
+    {{- $parsed := try (time.AsTime .Params.event_date) -}}
+    {{- if not $parsed.Err -}}
+        {{- $eventISO = $parsed.Value.UTC.Format "2006-01-02T15:04:05Z" -}}
+    {{- end -}}
+{{- end -}}
+
+{{- $ics := "" -}}
+{{- if not .Params.recurring -}}
+    {{- $ics = .OutputFormats.Get "calendar" -}}
+{{- end -}}
+{{- $icsFilename := printf "%s.ics" .File.ContentBaseName -}}
+
+<article class="card card--event"{{ with $eventISO }} data-event-date="{{ . }}"{{ end }}>
+    {{- with $ics -}}
+        <a class="card-ics-btn" href="{{ .RelPermalink }}" download="{{ $icsFilename }}">
+            +Add to calendar (.ics)
+        </a>
+    {{- end -}}
+
+    {{- $dialogID := printf "update-%s" .File.UniqueID -}}
+    <a class="card-link" href="{{ .RelPermalink }}" data-update-dialog="{{ $dialogID }}" aria-haspopup="dialog" aria-controls="{{ $dialogID }}">
+        {{- $image := partial "events/image-resource.html" (dict "page" .) -}}
+        {{- with $image.src -}}
+            <div class="card-image">
+                <img src="{{ . }}" alt="{{ $image.alt }}" loading="lazy">
+            </div>
+        {{- end -}}
+
+        <div class="card-content">
+            <h2 class="card-title">{{ .Title | emojify }}</h2>
+
+            {{- with .Description -}}
+                <p class="card-description">{{ . }}</p>
+            {{- end -}}
+
+            {{- if or .Params.recurring .Params.event_date .Params.location -}}
+                <div class="card-meta">
+                    {{- with .Params.recurring -}}
+                        <div class="card-date">🗓️ {{ title . }}</div>
+                    {{- else -}}
+                        {{- with $.Params.event_date -}}
+                            {{- $parsed := try (time.AsTime .) -}}
+                            {{- if not $parsed.Err -}}
+                                <div class="card-date">🗓️ {{ time.Format "Mon, 2 Jan 2006 at 15:04" $parsed.Value }}</div>
+                            {{- end -}}
+                        {{- end -}}
+                    {{- end -}}
+
+                    {{- with .Params.location -}}
+                        <div class="card-location">📍 {{ . }}</div>
+                    {{- end -}}
+                </div>
+            {{- end -}}
+        </div>
+    </a>
+</article>

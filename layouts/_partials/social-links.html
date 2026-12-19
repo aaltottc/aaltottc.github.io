@@ -1,0 +1,12 @@
+{{- $links := sort hugo.Data.social "weight" "asc" -}}
+{{- $showCTA := .cta -}}
+<ul class="social-links{{ if $showCTA }} social-links--with-cta{{ end }}{{ with .class }} {{ . }}{{ end }}" aria-label="{{ i18n "social.links" }}">
+  {{- range $links }}
+    <li>
+      {{- if and $showCTA .ctaKey }}<span class="social-link-cta">{{ i18n .ctaKey }}</span>{{ end }}
+      <a href="{{ .url | safeURL }}" aria-label="{{ .name }}" title="{{ .name }}"{{ if hasPrefix .url "https://" }} target="_blank" rel="noopener noreferrer"{{ end }}>
+        <i class="{{ .icon }}" aria-hidden="true"></i>
+      </a>
+    </li>
+  {{- end }}
+</ul>

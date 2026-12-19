@@ -1,0 +1,40 @@
+// Keep the sponsor copy on the lower edge of the hero without a separate panel.
+.spon {
+  position:relative;
+  z-index:2;
+  height:clamp(76px,10vw,112px);
+  margin-top:calc(-1 * clamp(76px,10vw,112px));
+  padding:0 var(--pad);
+}
+
+.stand {
+  display:flex;
+  height:100%;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  max-width:var(--max);
+  margin:0 auto;
+  text-align:center;
+}
+
+.sp-k {
+  margin:0;
+  color:#fff;
+  font-size:14px;
+  font-weight:500;
+  text-shadow:0 1px 5px rgba(0,0,0,.7);
+}
+
+.barrier {
+  color:#fff;
+  font-size:clamp(17px,2.2vw,22px);
+  font-weight:700;
+  line-height:1.2;
+  text-decoration:none;
+  text-shadow:0 1px 6px rgba(0,0,0,.75);
+}
+
+.barrier:hover { text-decoration:underline; text-underline-offset:3px }
+.barrier:focus-visible { outline:2px solid #fff; outline-offset:4px }

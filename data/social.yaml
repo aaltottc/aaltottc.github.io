@@ -1,0 +1,20 @@
+- name: Telegram
+  url: https://t.me/AaltoTT
+  icon: "fa-brands fa-telegram"
+  weight: 10
+  ctaKey: social.ctaTelegram
+- name: Instagram
+  url: "#"
+  icon: "fa-brands fa-instagram"
+  weight: 20
+  ctaKey: social.ctaInstagram
+- name: Email
+  url: "mailto:board@aaltottc.fi"
+  icon: "fa-solid fa-envelope"
+  weight: 30
+  ctaKey: social.ctaEmail
+- name: Membership
+  url: "#"
+  icon: "fa-solid fa-table-tennis-paddle-ball"
+  weight: 40
+  ctaKey: social.ctaMembership

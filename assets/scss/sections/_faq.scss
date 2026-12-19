@@ -1,0 +1,40 @@
+@use "../variables" as *;
+.qs details {
+  border-bottom:1.5px solid var(--line)
+}
+.qs details:first-child {
+  border-top:1.5px solid var(--line)
+}
+.qs summary {
+  cursor:pointer;
+  list-style:none;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+  min-height:70px;
+  padding:12px 0;
+  font-weight:700;
+  font-size:18px;
+  line-height:1.35
+}
+.qs summary::-webkit-details-marker {
+  display:none
+}
+.qs summary::after {
+  content:"";
+  flex:none;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  box-shadow:inset 0 0 0 2.5px var(--ink);
+  transition:box-shadow .2s
+}
+.qs details[open] summary::after {
+  box-shadow:inset 0 0 0 9px var(--ink)
+}
+.qs p {
+  color:var(--mut);
+  padding:0 0 24px;
+  max-width:58ch
+}

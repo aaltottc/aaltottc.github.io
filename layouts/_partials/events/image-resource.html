@@ -1,0 +1,14 @@
+{{- $page := .page -}}
+{{- $path := $page.Params.image -}}
+{{- $alt := $page.Params.imageAlt | default $page.Title -}}
+{{- if and (not $path) (eq $page.Section "events") -}}
+  {{- $path = site.Params.events.placeholderImage -}}
+  {{- $alt = "Table tennis illustration" -}}
+{{- end -}}
+{{- if not $path -}}
+  {{- return (dict "src" "" "alt" "") -}}
+{{- end -}}
+{{- with resources.Get (strings.TrimPrefix "/" $path) -}}
+  {{- return (dict "src" .RelPermalink "alt" $alt) -}}
+{{- end -}}
+{{- return (dict "src" ($path | relURL) "alt" $alt) -}}

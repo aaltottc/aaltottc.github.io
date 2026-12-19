@@ -1,0 +1,25 @@
+partnershipEmail: "partnerships@aaltottc.fi" 
+boardEmail: "board@aaltottc.fi"
+
+sponsor:
+  name: ""       # Empty displays the invitation in the equipment-partner barrier.
+  logo: ""       # Example: /images/partners/sponsor.svg
+  url: ""
+
+board:
+  - roleKey: board.chair
+    name: Kaushal Kulkarni
+  - roleKey: board.viceChair
+    name: Lenni Toikkanen
+  - roleKey: board.treasurer
+    name: Eero Kuusanmäki
+
+faq:
+  - questionKey: faq.beginner.question
+    answerKey: faq.beginner.answer
+  - questionKey: faq.racket.question
+    answerKey: faq.racket.answer
+  - questionKey: faq.membership.question
+    answerKey: faq.membership.answer
+  - questionKey: faq.updates.question
+    answerKey: faq.updates.answer

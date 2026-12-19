@@ -1,0 +1,30 @@
+{{- if or .Params.event_date .Params.recurring -}}
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//{{ .Site.Title }}//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:{{ .File.UniqueID }}@{{ (urls.Parse .Permalink).Host | default "localhost" }}
+DTSTAMP:{{ now.UTC.Format "20060102T150405Z" }}
+{{- with .Params.event_date -}}
+  {{- $start := time.AsTime . -}}
+  {{- $hours := $.Params.duration_hours | default 2 -}}
+  {{- $end := $start.Add (time.Duration "hour" $hours) }}
+DTSTART:{{ $start.UTC.Format "20060102T150405Z" }}
+DTEND:{{ $end.UTC.Format "20060102T150405Z" }}
+{{- end -}}
+{{- with .Params.rrule }}
+RRULE:{{ . }}
+{{- end }}
+SUMMARY:{{ .Title | replaceRE `[\r\n]+` " " }}
+{{- with .Description }}
+DESCRIPTION:{{ . | replaceRE `[\r\n]+` "\\n" }}
+{{- end -}}
+{{- with .Params.location }}
+LOCATION:{{ . | replaceRE `[\r\n]+` ", " }}
+{{- end }}
+URL:{{ .Permalink }}
+END:VEVENT
+END:VCALENDAR
+{{- end -}}

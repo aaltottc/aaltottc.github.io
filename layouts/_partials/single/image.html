@@ -1,0 +1,8 @@
+{{- $page := .page -}}
+{{- $class := .class | default "single-image" -}}
+{{- $image := partial "events/image-resource.html" (dict "page" $page) -}}
+{{- with $image.src -}}
+  <figure class="{{ $class }}">
+    <img src="{{ . }}" alt="{{ $image.alt }}" loading="eager" decoding="async">
+  </figure>
+{{- end -}}

@@ -1,0 +1,12 @@
+{{- $name := .Get 0 -}}
+{{- $label := .Get 1 -}}
+{{- $found := false -}}
+{{- range hugo.Data.social -}}
+  {{- if eq (lower .name) (lower $name) -}}
+    {{- $found = true -}}
+    <a href="{{ .url | safeURL }}"{{ if hasPrefix .url "https://" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ $label | default .name }}</a>
+  {{- end -}}
+{{- end -}}
+{{- if not $found -}}
+  {{- errorf "social-link shortcode: no entry named %q in data/social.yaml" $name -}}
+{{- end -}}

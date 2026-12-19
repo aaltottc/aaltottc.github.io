@@ -1,0 +1,36 @@
+{{- define "main" -}}
+  <section class="page archive">
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<div class="content">{{ . }}</div>{{ end }}
+
+    {{- $posts := .RegularPages.ByDate.Reverse -}}
+    {{- if $posts -}}
+      <div class="cards-grid">
+        {{- range $posts -}}
+          {{- $dialogID := printf "update-%s" .File.UniqueID -}}
+          <article class="card update-card">
+            <a class="card-link update-card-link" href="{{ .RelPermalink }}" data-update-dialog="{{ $dialogID }}" aria-haspopup="dialog" aria-controls="{{ $dialogID }}">
+              {{- with .Params.image -}}
+                {{- $image := resources.Get (strings.TrimPrefix "/" .) -}}
+                {{- with $image -}}
+                  <div class="card-image update-card-image"><img src="{{ .RelPermalink }}" alt="" loading="lazy"></div>
+                {{- end -}}
+              {{- end -}}
+              <div class="card-content update-card-content">
+                <span class="update-card-type">Update</span>
+                <h2 class="card-title update-card-title">{{ .LinkTitle }}</h2>
+                <p class="card-description update-card-description">{{ .Description | default (.Summary | plainify | truncate 180) }}</p>
+                <p class="card-meta update-card-when"><time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">Updated {{ .Date.Format "2 Jan 2006" }}</time></p>
+              </div>
+            </a>
+          </article>
+        {{- end -}}
+      </div>
+      {{- range $posts -}}
+        {{- partial "events/update-dialog.html" . -}}
+      {{- end -}}
+    {{- else -}}
+      <p>No updates yet.</p>
+    {{- end -}}
+  </section>
+{{- end -}}

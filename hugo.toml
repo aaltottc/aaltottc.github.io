@@ -1,0 +1,43 @@
+baseURL = 'https://aaltottc.fi/'
+locale = 'en-us'
+title = 'Aalto Table Tennis Club ry'
+
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = true
+
+[languages.en]
+  label = "English"
+  weight = 1
+  locale = "en-GB"
+
+[languages.fi]
+  label = "Suomi"
+  weight = 2
+  locale = "fi-FI"
+
+[languages.sv]
+  label = "Svenska"
+  weight = 3
+  locale = "sv-SE"
+
+[outputFormats.calendar]
+  mediaType = "text/calendar"
+  baseName = "index"
+  isPlainText = true
+  notAlternative = false
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+  page = ["HTML"]
+
+[params]
+  [params.author]
+    name = "Aalto Table Tennis Club ry"
+
+  [params.events]
+    # Placeholder image for events without a graphic
+    placeholderImage = ""
+    # Google event calendar url (currently just a placeholder)
+    calendarEmbedUrl = "https://calendar.google.com/calendar/embed?src=en.fi%23holiday%40group.v.calendar.google.com&ctz=Europe%2FHelsinki&showCalendars=0&showTz=0"
+

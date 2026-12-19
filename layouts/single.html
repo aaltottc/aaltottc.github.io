@@ -1,0 +1,9 @@
+{{- define "main" -}}
+  <section class="page single">
+    <article>
+      {{ partial "single/image.html" (dict "page" . "class" "single-image") }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Content }}<div class="content">{{ . }}</div>{{ end }}
+    </article>
+  </section>
+{{- end -}}

@@ -1,0 +1,71 @@
+<a class="skip inv obj" href="#main">{{ i18n "skip" }}</a>
+<header id="bar">
+  <div class="bar-in">
+    <div class="bslot" aria-hidden="true">
+      <span id="bL" class="lg">{{ partial "club-logo.html" (dict "id" "header-logo") }}</span>
+      <span id="bN" class="name">{{ site.Title }}</span>
+    </div>
+
+    <nav class="nav" aria-label="{{ i18n "nav.label" }}">
+      <a href="{{ site.Home.RelPermalink }}#about" data-sec="about">{{ i18n "nav.aboutJoin" }}</a>
+      <a href="{{ site.Home.RelPermalink }}#events" data-sec="events">{{ i18n "nav.events" }}</a>
+      <a href="{{ site.Home.RelPermalink }}#contact" data-sec="contact">{{ i18n "nav.contact" }}</a>
+      <a href="{{ site.Home.RelPermalink }}#partners" data-sec="partners">{{ i18n "nav.partners" }}</a>
+    </nav>
+
+    <div class="tools">
+      <div class="langs" role="group" aria-label="{{ i18n "nav.language" }}">
+        {{ range hugo.Sites }}
+          <a class="lang-link" href="{{ .Home.RelPermalink }}" lang="{{ .Language.Lang }}"
+             hreflang="{{ .Language.Lang }}" {{ if eq .Language.Lang site.Language.Lang }}aria-current="page"{{ end }}>
+            {{ upper .Language.Lang }}
+          </a>
+        {{ end }}
+      </div>
+      <button type="button" class="ib themeBtn"
+              data-label-dark="{{ i18n "theme.switchToDark" }}"
+              data-label-light="{{ i18n "theme.switchToLight" }}"
+              aria-label="{{ i18n "theme.switchToDark" }}">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l-1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
+    </div>
+
+    <button type="button" class="ib" id="menuBtn" aria-expanded="false" aria-controls="panel"
+            data-label-open="{{ i18n "menu.open" }}"
+            data-label-close="{{ i18n "menu.close" }}"
+            aria-label="{{ i18n "menu.open" }}">
+      <svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div id="panel" hidden>
+    <nav class="nav" aria-label="{{ i18n "nav.label" }}">
+      <a href="{{ site.Home.RelPermalink }}#about" data-sec="about">{{ i18n "nav.aboutJoin" }}</a>
+      <a href="{{ site.Home.RelPermalink }}#events" data-sec="events">{{ i18n "nav.events" }}</a>
+      <a href="{{ site.Home.RelPermalink }}#contact" data-sec="contact">{{ i18n "nav.contact" }}</a>
+      <a href="{{ site.Home.RelPermalink }}#partners" data-sec="partners">{{ i18n "nav.partners" }}</a>
+    </nav>
+    <div class="tools">
+      <div class="langs" role="group" aria-label="{{ i18n "nav.language" }}">
+        {{ range hugo.Sites }}
+          <a class="lang-link" href="{{ .Home.RelPermalink }}" lang="{{ .Language.Lang }}"
+             hreflang="{{ .Language.Lang }}" {{ if eq .Language.Lang site.Language.Lang }}aria-current="page"{{ end }}>{{ upper .Language.Lang }}</a>
+        {{ end }}
+      </div>
+      <button type="button" class="ib themeBtn"
+              data-label-dark="{{ i18n "theme.switchToDark" }}"
+              data-label-light="{{ i18n "theme.switchToLight" }}"
+              aria-label="{{ i18n "theme.switchToDark" }}">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l-1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<a id="brand" href="{{ site.Home.RelPermalink }}#top" aria-label="{{ site.Title }}">
+  <span id="mL" class="lg"><img src="{{ "images/attc-logo-header.svg" | relURL }}" alt="" aria-hidden="true"></span>
+  <span id="mN" class="name">{{ site.Title }}</span>
+</a>

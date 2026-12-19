@@ -1,0 +1,20 @@
+<section class="sec" id="about">
+  <div class="wrap about">
+    <h2 class="big">{{ i18n "about.title" }}</h2>
+    <div>
+        <p class="lead">{{ i18n "about.lead" }}</p>
+        <ul class="pts">
+          {{ range seq 1 3 }}
+            <li>
+              <h3>{{ i18n (printf "about.point%d.title" .) }}</h3>
+              <p class="m">{{ i18n (printf "about.point%d.text" .) }}</p>
+            </li>
+          {{ end }}
+        </ul>
+    </div>
+    <div class="about-social">
+      <h2 class="about-social-title">{{ i18n "social.join" }}</h2>
+      {{ site.Home.RenderShortcodes }}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+{{- $page := .Page -}}
+
+<div class="event-meta-box">
+    {{- with $page.Params.recurring -}}
+        <div class="event-meta-item">🗓️ {{ title . }}</div>
+    {{- else -}}
+        {{- with $page.Params.event_date -}}
+            {{- $parsed := try (time.AsTime .) -}}
+            {{- if not $parsed.Err -}}
+                <div class="event-meta-item">
+                    🗓️ {{ time.Format "Mon, 2 Jan 2006 at 15:04" $parsed.Value }}
+                </div>
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+
+    {{- with $page.Params.location -}}
+        <div class="event-meta-item">📍 {{ . }}</div>
+    {{- end -}}
+
+    {{- if and $page.Params.event_date (not $page.Params.recurring) -}}
+        {{- with $page.OutputFormats.Get "calendar" -}}
+            <div class="event-meta-actions">
+                <a class="event-calendar-btn" href="{{ .RelPermalink }}" download="{{ $page.File.ContentBaseName }}.ics">
+                    +Add to calendar (.ics)
+                </a>
+            </div>
+        {{- end -}}
+    {{- end -}}
+</div>

@@ -1,0 +1,258 @@
+@use "../variables" as *;
+.skip {
+  position:fixed;
+  left:12px;
+  top:-80px;
+  z-index:90;
+  padding:10px 18px;
+  border-radius:999px;
+  font-weight:700;
+  text-decoration:none
+}
+.skip:focus {
+  top:12px
+}
+#bar {
+  position:fixed;
+  inset:0 0 auto;
+  z-index:70;
+  height:var(--barH);
+  background:var(--bg);
+  border-bottom:1.5px solid transparent;
+}
+#bar.menu-open { z-index:90 }
+#bar.solid {
+  border-bottom-color:var(--line)
+}
+.bar-in {
+  height:100%;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:0 var(--pad)
+}
+.bar-in>* {
+  flex-shrink:0
+}
+.bslot {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-right:auto;
+  visibility:hidden
+}
+#bL {
+  width:63px;
+  height:36px
+}
+#bN {
+  font-size:14px
+}
+.nav {
+  display:flex;
+  gap:2px
+}
+.nav a {
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:0 10px;
+  text-decoration:none;
+  font-size:15px;
+  font-weight:600;
+  color:var(--mut);
+  white-space:nowrap
+}
+.nav a:hover,.nav a[aria-current] {
+  color:var(--ink)
+}
+.nav a[aria-current]::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:2px;
+  width:7px;
+  height:7px;
+  margin-left:-3.5px;
+  border-radius:50%;
+  background:currentColor
+}
+.tools {
+  display:flex;
+  align-items:center;
+  gap:8px
+}
+.langs {
+  display:flex;
+  border:1.5px solid var(--line);
+  border-radius:999px;
+  padding:2px
+}
+.langs .lang-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  background:none;
+  min-width:42px;
+  height:38px;
+  border-radius:999px;
+  padding:0 10px;
+  color:var(--mut);
+  font-size:13px;
+  font-weight:700;
+  font-stretch:112%;
+  line-height:1;
+  text-decoration:none;
+  transition:background-color .18s ease,color .18s ease
+}
+.langs .lang-link:hover {
+  background:color-mix(in srgb,var(--ink) 8%,transparent);
+  color:var(--ink)
+}
+.langs .lang-link[aria-current="page"] {
+  background:var(--ink);
+  color:var(--bg)
+}
+.langs .lang-link[aria-current="page"]:hover {
+  background:color-mix(in srgb,var(--ink) 82%,var(--mut));
+  color:var(--bg)
+}
+.ib {
+  border:1.5px solid var(--line);
+  background:none;
+  cursor:pointer;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--ink)
+}
+.ib:hover {
+  border-color:var(--ink)
+}
+.ib svg {
+  width:20px;
+  height:20px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round
+}
+.themeBtn .sun,.themeBtn.isDark .moon {
+  display:none
+}
+.themeBtn.isDark .sun {
+  display:block
+}
+#menuBtn {
+  display:none
+}
+#menuBtn .x,#menuBtn[aria-expanded=true] .bars {
+  display:none
+}
+#menuBtn[aria-expanded=true] .x {
+  display:block
+}
+#panel {
+  position:fixed;
+  top:var(--barH);
+  left:0;
+  right:0;
+  z-index:55;
+  background:var(--bg);
+  border-bottom:1.5px solid var(--line);
+  padding:8px var(--pad) 22px;
+  display:grid;
+  gap:16px;
+  max-height:calc(100svh - var(--barH));
+  overflow:auto
+}
+#panel[hidden] {
+  display:none
+}
+#panel .nav {
+  flex-direction:column;
+  gap:2px
+}
+#panel .nav a {
+  font-size:21px;
+  font-weight:800;
+  font-stretch:125%;
+  min-height:54px;
+  color:var(--ink);
+  padding:0 4px
+}
+#panel .nav a[aria-current]::after {
+  left:auto;
+  right:8px;
+  bottom:auto;
+  top:50%;
+  width:10px;
+  height:10px;
+  margin:-5px 0 0
+}
+#bar.compact .bar-in>.nav,#bar.compact .bar-in>.tools {
+  display:none
+}
+#bar.compact #menuBtn {
+  display:grid
+}
+#bar:not(.compact) #panel {
+  display:none
+}
+#brand {
+  color:var(--ink);
+  text-decoration:none;
+  visibility:hidden
+}
+.ready #brand {
+  visibility:visible
+}
+#mL,#mN {
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:60;
+  transform-origin:0 0;
+  will-change:transform
+}
+/* The moving mark keeps the hero's dark palette until it reaches the header. */
+#mL,#mN {
+  color:#fff;
+  --bg:#000;
+}
+.brand-at-header #mL,.brand-at-header #mN {
+  z-index:80;
+  color:var(--ink);
+  --bg:var(--color-bg);
+}
+#mL img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  filter:brightness(0) invert(1)
+}
+:root[data-theme=light].brand-at-header #mL img { filter:brightness(0) }
+@media (prefers-color-scheme:light) {
+  :root[data-theme=auto].brand-at-header #mL img { filter:brightness(0) }
+}
+@media (max-width:$breakpoint-2xl) {
+  .bar-in>.nav,.bar-in>.tools {
+    display:none
+  }
+  #menuBtn {
+    display:grid
+  }
+  #bL {
+    width:56px;
+    height:32px
+  }
+  #bN {
+    font-size:13px
+  }
+}

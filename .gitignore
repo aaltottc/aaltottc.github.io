@@ -1,0 +1,13 @@
+*.swp
+*.swo
+*.~
+*.env
+.env
+.env.*
+!.env.example
+*.lock
+/public/
+/node_modules/
+/resources/_gen/
+.DS_Store
+Thumbs.db

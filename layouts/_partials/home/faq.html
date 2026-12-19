@@ -1,0 +1,13 @@
+<section class="sec" id="faq">
+  <div class="wrap split">
+    <h2>{{ i18n "faq.title" }}</h2>
+    <div class="qs">
+      {{ range hugo.Data.attc.faq }}
+        <details>
+          <summary>{{ i18n .questionKey }}</summary>
+          <p>{{ i18n .answerKey }}</p>
+        </details>
+      {{ end }}
+    </div>
+  </div>
+</section>

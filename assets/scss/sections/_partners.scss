@@ -1,0 +1,11 @@
+@use "../variables" as *;
+.mailrow {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px 14px;
+  margin-top:30px
+}
+.mailrow .btn {
+  overflow-wrap:anywhere
+}

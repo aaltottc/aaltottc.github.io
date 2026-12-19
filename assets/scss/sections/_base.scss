@@ -1,0 +1,171 @@
+@use "../variables" as *;
+/* VOICE   a student sports club: direct, warm, a little playful
+   IDEA    a table tennis hall drawn in the logo's ink. The timetable is a table seen from above,
+           a ball is served over the net as you scroll, the board hold racquets, the equipment partner gets the barrier
+   COLOUR  only the logo's black and white. Objects (table, balls, racquets, barriers, footer) are solid
+           ink with the page colour on them, so they flip with the theme the way the logo does
+   TYPE    Archivo, its width used as the voice: expanded for headlines, regular for reading,
+           condensed for times and dates like a scoreboard. Inter Bold only in the logo lockup
+   LAYOUT  banner, then left-aligned sections on a 1180px measure, each built around one object;
+           phones keep every object, turned to fit */
+:root {
+  color-scheme: light dark;
+}
+:root[data-theme=light] {
+  color-scheme:light
+}
+:root[data-theme=dark] {
+  color-scheme:dark
+}
+/* inside .inv the page colours swap places */
+.inv {
+  color-scheme:dark
+}
+@media (prefers-color-scheme:dark) {
+  .inv {
+    color-scheme:light
+  }
+}
+:root[data-theme=light] .inv {
+  color-scheme:dark
+}
+:root[data-theme=dark] .inv {
+  color-scheme:light
+}
+.obj {
+  background:var(--bg);
+  color:var(--ink)
+}
+* {
+  box-sizing:border-box;
+  min-width:0
+}
+html {
+  scroll-padding-top:84px;
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font: $font-weight-regular #{$font-size-base} / #{$line-height-base} $font-body;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased
+}
+h2 {
+  font-size:clamp(34px,5.4vw,74px);
+  line-height:.98;
+  letter-spacing:-.03em;
+  font-weight:800;
+  font-stretch:125%;
+  margin:0 0 20px;
+  text-wrap:balance
+}
+h3 {
+  font-size:19px;
+  line-height:1.25;
+  margin:0 0 6px;
+  font-weight:700;
+  font-stretch:112%
+}
+p {
+  margin:0
+}
+a {
+  color:inherit
+}
+button {
+  font:inherit;
+  color:inherit
+}
+.sec {
+  padding:clamp(56px,8vw,112px) var(--pad)
+}
+.wrap {
+  max-width:var(--max);
+  margin:0 auto
+}
+.lead {
+  font-size:clamp(17px,1.45vw,20px);
+  line-height:1.5;
+  color:var(--mut);
+  max-width:48ch
+}
+.m {
+  color:var(--mut)
+}
+.sr {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  white-space:nowrap
+}
+.lg [fill="#fe00fe"] {
+  fill:currentColor
+}
+.lg [stroke="#fe00fe"] {
+  stroke:currentColor
+}
+.lg [fill="#01fe01"] {
+  fill:var(--bg)
+}
+.lg [stroke="#01fe01"] {
+  stroke:var(--bg)
+}
+.name {
+  font-family:Inter,Archivo,system-ui,sans-serif;
+  font-weight:700;
+  font-stretch:100%;
+  letter-spacing:-.01em;
+  line-height:1;
+  white-space:nowrap
+}
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:56px;
+  max-width:100%;
+  padding:0 30px;
+  border-radius:999px;
+  font-weight:700;
+  font-stretch:112%;
+  text-decoration:none
+}
+.btn:hover {
+  opacity:.85
+}
+.mini {
+  border:1.5px solid var(--line);
+  background:none;
+  cursor:pointer;
+  border-radius:999px;
+  min-height:36px;
+  padding:0 15px;
+  font-size:14px;
+  font-weight:700;
+  flex:none
+}
+.mini:hover {
+  border-color:var(--ink)
+}
+:focus-visible {
+  outline: $focus-width solid var(--ink);
+  outline-offset:3px
+}
+@media (max-width: $breakpoint-2xl) {
+  :root {
+    --barH:56px
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important
+  }
+  html {
+    scroll-behavior:auto
+  }
+}

@@ -1,0 +1,10 @@
+{{ $s := hugo.Data.attc.sponsor }}
+<section class="spon" aria-labelledby="sponsor-label">
+  <div class="stand">
+    <p class="sp-k" id="sponsor-label">{{ i18n "partners.equipment" }}</p>
+    <a class="barrier" href="{{ if and $s.name $s.url }}{{ $s.url }}{{ else }}{{ site.Home.RelPermalink }}#partners{{ end }}"
+       {{ if and $s.name $s.url }}target="_blank" rel="noopener noreferrer"{{ else }}aria-label="{{ i18n "partners.openSlot" }}"{{ end }}>
+      {{ if $s.name }}{{ $s.name }}{{ else }}{{ i18n "partners.openSlot" }}{{ end }}
+    </a>
+  </div>
+</section>

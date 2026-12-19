@@ -1,0 +1,68 @@
+@use "../variables" as *;
+.foot {
+  padding:clamp(44px,6vw,76px) var(--pad) 34px
+}
+.fin {
+  max-width:var(--max);
+  margin:0 auto;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:30px
+}
+.fl {
+  display:flex;
+  align-items:center;
+  gap:clamp(14px,2vw,24px);
+  text-decoration:none
+}
+.fl .lg {
+  display:block;
+  width:clamp(96px,10vw,140px);
+  aspect-ratio:1.749
+}
+.fl .lg svg {
+  display:block;
+  width:100%;
+  height:100%
+}
+.fl .name {
+  font-size:clamp(16px,1.9vw,26px)
+}
+.footer-social {
+  margin-left:auto;
+}
+.footer-social-links {
+  gap:10px;
+}
+.footer-social-links a {
+  width:42px;
+  height:42px;
+  border-width:1px;
+  font-size:18px;
+}
+.fr {
+  display:grid;
+  justify-items:end;
+  gap:6px;
+  color:var(--mut);
+  font-size:15px
+}
+.up {
+  color:var(--ink);
+  font-weight:700;
+  text-underline-offset:4px
+}
+@media (max-width:$breakpoint-sm) {
+  .fl {
+    flex-direction:column;
+    align-items:flex-start
+  }
+  .footer-social {
+    margin-left:0;
+  }
+  .fr {
+    justify-items:start
+  }
+}

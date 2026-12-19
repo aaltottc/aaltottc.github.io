@@ -1,0 +1,13 @@
+{{- $page := . -}}
+{{- $dialogID := printf "update-%s" $page.File.UniqueID -}}
+<dialog class="update-dialog" id="{{ $dialogID }}" aria-labelledby="{{ $dialogID }}-title">
+  <form method="dialog" class="update-dialog-close-form">
+    <button class="update-dialog-close" aria-label="Close window">×</button>
+  </form>
+  <article class="update-dialog-article">
+    <span class="update-card-type">{{ if eq $page.Section "events" }}Event{{ else }}Update{{ end }}</span>
+    {{ partial "single/image.html" (dict "page" $page "class" "update-dialog-image") }}
+    <h2 id="{{ $dialogID }}-title">{{ $page.Title }}</h2>
+    <div class="update-dialog-content">{{ $page.Content }}</div>
+  </article>
+</dialog>

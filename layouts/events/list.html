@@ -1,0 +1,67 @@
+{{- define "main" -}}
+    <div class="page archive">
+        <h2 class="single-title animate__animated animate__pulse animate__faster">
+            {{- .Title -}}
+        </h2>
+
+        {{- with .Content -}}
+            <div class="content" id="content">
+                {{- . -}}
+            </div>
+        {{- end -}}
+
+        {{- $embedURL := .Params.calendar_embed_url | default .Site.Params.events.calendarEmbedUrl -}}
+        {{- with $embedURL -}}
+            <div class="events-calendar-embed">
+                <iframe
+                    src="{{ . | safeURL }}"
+                    style="border: 0"
+                    width="100%"
+                    height="600"
+                    frameborder="0"
+                    scrolling="no"
+                    loading="lazy"
+                    title="Events Calendar">
+                </iframe>
+            </div>
+        {{- end -}}
+
+        {{- $recurring := slice -}}
+        {{- $datedItems := slice -}}
+
+        {{- range .Pages -}}
+            {{- if .Params.recurring -}}
+                {{- $recurring = $recurring | append . -}}
+            {{- else if .Params.event_date -}}
+                {{- $parsed := try (time.AsTime .Params.event_date) -}}
+                {{- if not $parsed.Err -}}
+                    {{- $datedItems = $datedItems | append (dict
+                        "sortKey" ($parsed.Value.UTC.Format "2006-01-02T15:04:05Z")
+                        "page" .
+                    ) -}}
+                {{- end -}}
+            {{- end -}}
+        {{- end -}}
+
+        {{- $orderedPages := $recurring -}}
+        {{- range sort $datedItems "sortKey" "desc" -}}
+            {{- $orderedPages = $orderedPages | append .page -}}
+        {{- end -}}
+
+        {{- if $orderedPages -}}
+            <div class="cards-grid">
+                {{- range $orderedPages -}}
+                        {{- .Render "summary" -}}
+                {{- end -}}
+            </div>
+        {{- else -}}
+            <p>No events at the moment.</p>
+        {{- end -}}
+
+        {{- range $orderedPages -}}
+            {{- partial "events/update-dialog.html" . -}}
+        {{- end -}}
+
+        {{- partial "events/past-events-filter.html" . -}}
+    </div>
+{{- end -}}

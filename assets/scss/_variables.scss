@@ -1,0 +1,69 @@
+// -----------------------------------------------------------------------------
+// Design tokens
+// Edit this file to adjust the visual system across the whole site.
+// -----------------------------------------------------------------------------
+// Brand palette: the reference design is intentionally monochrome.
+$color-light-bg: #fff;
+$color-light-ink: #000;
+$color-light-muted: #5b5b5b;
+$color-light-line: #d4d4d4;
+$color-dark-bg: #000;
+$color-dark-ink: #fff;
+$color-dark-muted: #a3a3a3;
+$color-dark-line: #3a3a3a;
+// Typography
+$font-body: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
+$font-brand: "Inter", "Archivo", system-ui, sans-serif;
+$font-size-base: 17px;
+$line-height-base: 1.55;
+$font-weight-regular: 400;
+$font-weight-bold: 700;
+$font-weight-heavy: 800;
+// Layout
+$layout-max-width: 1180px;
+$layout-gutter: max(5vw, 18px);
+$header-height: 64px;
+$header-height-mobile: 56px;
+$section-space-y: clamp(56px, 8vw, 112px);
+// Breakpoints (keep in sync with any JavaScript that uses viewport widths).
+$breakpoint-xs: 479px;
+$breakpoint-sm: 599px;
+$breakpoint-md: 699px;
+$breakpoint-lg: 759px;
+$breakpoint-xl: 799px;
+$breakpoint-hero: 859px;
+$breakpoint-2xl: 899px;
+// Borders, controls and motion
+$border-width: 1.5px;
+$border-radius-small: 3px;
+$border-radius-pill: 999px;
+$focus-width: 2.5px;
+$transition-fast: 200ms ease;
+// Runtime theme tokens. These stay as CSS custom properties so the site
+// can change without recompiling the stylesheet.
+:root {
+  color-scheme: light dark;
+  --color-bg: light-dark(#{$color-light-bg}, #{$color-dark-bg});
+  --color-ink: light-dark(#{$color-light-ink}, #{$color-dark-ink});
+  --color-muted: light-dark(#{$color-light-muted}, #{$color-dark-muted});
+  --color-line: light-dark(#{$color-light-line}, #{$color-dark-line});
+  --header-height: #{$header-height};
+  --page-gutter: #{$layout-gutter};
+  --content-width: #{$layout-max-width};
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+// Compatibility aliases for the original markup while templates are migrated.
+:root {
+  --bg: var(--color-bg);
+  --ink: var(--color-ink);
+  --mut: var(--color-muted);
+  --line: var(--color-line);
+  --barH: var(--header-height);
+  --pad: var(--page-gutter);
+  --max: var(--content-width);
+}

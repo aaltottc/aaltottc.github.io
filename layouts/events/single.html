@@ -1,0 +1,10 @@
+{{- define "main" -}}
+  <section class="page single">
+    <article>
+      {{ partial "single/image.html" (dict "page" . "class" "single-image") }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Content }}<div class="content">{{ . }}</div>{{ end }}
+      <p class="event-safer-space"><em>All of our events follow the <a href="https://www.ayy.fi/sites/default/files/2021-03/Safer%20Space%20Policy.pdf" target="_blank" rel="noopener noreferrer">AYY Safer Space Policy</a></em></p>
+    </article>
+  </section>
+{{- end -}}

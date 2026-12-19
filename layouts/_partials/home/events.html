@@ -1,0 +1,57 @@
+{{ $updates := where site.RegularPages "Section" "in" (slice "events" "posts") }}
+<section class="sec" id="events">
+  <div class="wrap split">
+    <h2>{{ i18n "events.title" }}</h2>
+    <ol class="updates-grid">
+      {{ range $updates.ByDate.Reverse }}
+        {{ $page := . }}
+        {{ $dialogID := printf "update-%s" .File.UniqueID }}
+        {{ $eventISO := "" }}
+        {{ if and (eq .Section "events") (not .Params.recurring) .Params.event_date }}
+          {{ $parsedEventDate := try (time.AsTime .Params.event_date) }}
+          {{ if not $parsedEventDate.Err }}{{ $eventISO = $parsedEventDate.Value.UTC.Format "2006-01-02T15:04:05Z" }}{{ end }}
+        {{ end }}
+        <li class="card update-card"{{ with $eventISO }} data-event-date="{{ . }}"{{ end }}>
+          {{ if and (eq .Section "events") (not .Params.recurring) .Params.event_date }}
+            {{ with .OutputFormats.Get "calendar" }}
+              <a class="card-ics-btn" href="{{ .RelPermalink }}" download="{{ $page.File.ContentBaseName }}.ics">+Add to calendar (.ics)</a>
+            {{ end }}
+          {{ end }}
+          <a class="card-link update-card-link" href="{{ .RelPermalink }}" data-update-dialog="{{ $dialogID }}" aria-haspopup="dialog" aria-controls="{{ $dialogID }}">
+            {{ $image := partial "events/image-resource.html" (dict "page" .) }}
+            {{ with $image.src }}
+              <div class="card-image update-card-image"><img src="{{ . }}" alt="{{ $image.alt }}" loading="lazy"></div>
+            {{ end }}
+            <div class="card-content update-card-content">
+              <span class="update-card-type">{{ if eq .Section "events" }}Event{{ else }}Update{{ end }}</span>
+              <h3 class="card-title update-card-title">{{ .LinkTitle }}</h3>
+              <p class="card-description update-card-description">{{ .Description | default (.Summary | plainify | truncate 180) }}</p>
+              <p class="card-meta update-card-when">
+                {{ if eq .Section "events" }}
+                  {{ with .Params.recurring }}{{ . }}{{ else }}
+                    {{ with .Params.event_date }}
+                      {{ $eventDate := try (time.AsTime .) }}
+                      {{ if not $eventDate.Err }}<time datetime="{{ $eventDate.Value.Format "2006-01-02T15:04:05Z07:00" }}">{{ $eventDate.Value.Format "Mon 2 Jan, 15:04" }}</time>{{ end }}
+                    {{ end }}
+                  {{ end }}
+                  {{ with .Params.location }}<span> · {{ . }}</span>{{ end }}
+                {{ else }}
+                  <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">Updated {{ .Date.Format "2 Jan 2006" }}</time>
+                {{ end }}
+              </p>
+            </div>
+          </a>
+        </li>
+      {{ else }}
+        <li class="events-empty">No events or updates yet.</li>
+      {{ end }}
+    </ol>
+    <div class="events-more">
+      <a class="btn inv obj" href="{{ "events/" | relLangURL }}">{{ i18n "events.viewAll" }}</a>
+    </div>
+    {{ range $updates.ByDate.Reverse }}
+      {{ partial "events/update-dialog.html" . }}
+    {{ end }}
+    {{ partial "events/past-events-filter.html" . }}
+  </div>
+</section>

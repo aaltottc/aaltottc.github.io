@@ -1,0 +1,15 @@
+<footer class="foot inv obj">
+  <div class="fin">
+    <a class="fl" href="{{ site.Home.RelPermalink }}#top" aria-label="{{ site.Title }}">
+      <span class="lg">{{ partial "club-logo.html" (dict "id" "footer-logo") }}</span>
+      <span class="name">{{ site.Title }}</span>
+    </a>
+    <div class="footer-social">
+      {{ partial "social-links.html" (dict "cta" false "class" "footer-social-links") }}
+    </div>
+    <div class="fr">
+      <a class="up" href="{{ site.Home.RelPermalink }}#top">{{ i18n "footer.top" }}</a>
+      <span>© {{ now.Year }} {{ i18n "footer.rights" }}</span>
+    </div>
+  </div>
+</footer>

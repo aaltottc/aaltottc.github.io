@@ -1,0 +1,16 @@
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-backdrop swiper" aria-hidden="true" inert>
+    <div class="swiper-wrapper">
+      {{ range $index, $image := sort (resources.Match "images/banner/*") "Name" }}
+        <div class="swiper-slide">
+          <img src="{{ $image.RelPermalink }}" alt="" {{ if gt $index 0 }}loading="lazy"{{ end }}>
+        </div>
+      {{ end }}
+    </div>
+  </div>
+  <h1 id="hero-title" class="sr">{{ site.Title }}</h1>
+  <div class="hero-in" aria-hidden="true">
+    <span id="hL" class="lg"><img src="{{ "images/attc-logo-header.svg" | relURL }}" alt=""></span>
+    <span id="hN" class="name">{{ site.Title }}</span>
+  </div>
+</section>

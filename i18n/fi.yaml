@@ -1,0 +1,102 @@
+- id: nav.label
+  translation: Päänavigaatio
+- id: site.description
+  translation: Aalto Table Tennis Clubin tapahtumat, uutiset, jäsenyys ja yhteystiedot.
+- id: nav.language
+  translation: Kieli
+- id: nav.about
+  translation: Tietoa meistä
+- id: nav.aboutJoin
+  translation: Liity
+- id: nav.events
+  translation: Tapahtumat
+- id: events.title
+  translation: Tapahtumat ja uutiset
+- id: events.viewAll
+  translation: Katso kaikki tapahtumat
+- id: nav.contact
+  translation: Ota yhteyttä
+- id: nav.partners
+  translation: Yhteistyö
+- id: social.join
+  translation: Liity mukaan
+- id: social.links
+  translation: Sosiaalisen median linkit
+- id: social.ctaTelegram
+  translation: Liity Telegram-ryhmäämme
+- id: social.ctaInstagram
+  translation: Seuraa meitä Instagramissa
+- id: social.ctaEmail
+  translation: Lähetä meille sähköpostia
+- id: social.ctaMembership
+  translation: Liity jäseneksi
+- id: theme.switchToDark
+  translation: Vaihda tummaan tilaan
+- id: theme.switchToLight
+  translation: Vaihda vaaleaan tilaan
+- id: menu.open
+  translation: Avaa valikko
+- id: menu.close
+  translation: Sulje valikko
+- id: skip
+  translation: Siirry sisältöön
+- id: about.title
+  translation: Pöytätennistä kaikille Aallossa
+- id: about.lead
+  translation: Aalto Table Tennis Club ry (ATTC) on Aalto-yliopiston opiskelijaurheiluseura, joka kokoaa yhteen pöytätennistä harrastavat opiskelijat, alumnit ja henkilökunnan. Tavoitteenamme on kasvattaa pöytätenniskulttuuria kampuksella ja tehdä mukaan tulemisesta helppoa kaikille. Seura perustettiin vuonna 2026!
+- id: about.point1.title
+  translation: Kaikki ovat tervetulleita
+- id: about.point1.text
+  translation: Kaikki ovat tervetulleita tapahtumiimme taitotasosta riippumatta!
+- id: about.point2.title
+  translation: Viikoittaiset pelit
+- id: about.point2.text
+  translation: Tapaamme joka viikko pelataksemme yhdessä ja kehittyäksemme!
+- id: about.point3.title
+  translation: Turnaukset ja tapahtumat
+- id: about.point3.text
+  translation: Suunnittelemme myös kilpailuja ja muita pöytätennistapahtumia!
+- id: faq.title
+  translation: Kysymyksiä
+- id: faq.beginner.question
+  translation: En ole koskaan pelannut. Voinko silti tulla?
+- id: faq.beginner.answer
+  translation: Kyllä! Kaikki ovat tervetulleita taitotasosta riippumatta.
+- id: faq.racket.question
+  translation: Tarvitsenko oman mailan?
+- id: faq.racket.answer
+  translation: Et. Meiltä saa mailoja lainaan jokaisella vuorolla!
+- id: faq.membership.question
+  translation: Voinko liittyä jäseneksi?
+- id: faq.membership.answer
+  translation: "Kyllä! Kaikki Aalto-yhteisöön kuuluvat ovat tervetulleita: opiskelijat, henkilökunta, alumnit ja kaikki Aalto-henkiset. Aalto-yliopiston ylioppilaskunnan (AYY) jäsenet voivat liittyä Aalto-jäseninä ja muut ulkopuolisina jäseninä."
+- id: faq.updates.question
+  translation: Miten pääsen mukaan?
+- id: faq.updates.answer
+  translation: Liity Telegram-ryhmäämme ja tule jäseneksi! Viikoittaisista vuoroista ja tapahtumista ilmoitetaan Telegramissa.
+- id: contact.title
+  translation: Yhteystiedot
+- id: contact.lead
+  translation: Kysyttävää? Ota suoraan yhteyttä hallitukseemme.
+- id: board.chair
+  translation: Puheenjohtaja
+- id: board.viceChair
+  translation: Varapuheenjohtaja
+- id: board.treasurer
+  translation: Rahastonhoitaja
+- id: partners.title
+  translation: Tehdään yhteistyötä
+- id: partners.lead
+  translation: Kiinnostaako ATTC:n sponsorointi? Ota yhteyttä, niin keskustellaan yhteistyön ehdoista ja brändisi näkyvyydestä.
+- id: partners.equipment
+  translation: Yhteistyössä 
+- id: partners.openSlot
+  translation: Brändisi tähän?
+- id: partners.copy
+  translation: Kopioi
+- id: partners.copied
+  translation: Kopioitu
+- id: footer.top
+  translation: Takaisin ylös
+- id: footer.rights
+  translation: Aalto Table Tennis Club

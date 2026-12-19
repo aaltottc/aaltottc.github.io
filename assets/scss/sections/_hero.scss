@@ -1,0 +1,85 @@
+@use "../variables" as *;
+.hero {
+  position:relative;
+  height:clamp(340px,64svh,700px);
+  display:grid;
+  place-items:center;
+  padding:0 var(--pad)
+}
+.hero-backdrop {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  z-index:0;
+  background:#171717;
+  pointer-events:none;
+  &::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.28)),rgba(0,0,0,.18);
+  }
+  .swiper-wrapper {
+    display:flex;
+    box-sizing:content-box;
+    width:100%;
+    height:100%;
+    transition-property:transform;
+  }
+  .swiper-slide {
+    position:relative;
+    display:block;
+    flex-shrink:0;
+    width:100%;
+    height:100%;
+    transition-property:transform;
+  }
+  &:not(.swiper-initialized) .swiper-slide:not(:first-child) { display:none }
+  .swiper-slide img {
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+}
+.brand-scrolling .hero-in { visibility:hidden }
+.hero-in {
+  position:relative;
+  z-index:1;
+  color:#fff;
+  --bg:#000;
+  --L:clamp(110px,12.6vw,200px);
+  display:flex;
+  align-items:center;
+  gap:calc(var(--L)*.34)
+}
+.hero-in #hN { color:#fff }
+#hL {
+  width:calc(var(--L)*1.749);
+  height:var(--L);
+  flex:none
+}
+#hL img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  filter:brightness(0) invert(1)
+}
+#hN {
+  font-size:calc(var(--L)*.393);
+  visibility:hidden
+}
+@media (max-width:$breakpoint-hero) {
+  .hero {
+    height:clamp(320px,60svh,600px)
+  }
+  .hero-in {
+    --L:clamp(92px,26vw,170px);
+    flex-direction:column;
+    gap:calc(var(--L)*.22)
+  }
+  #hN {
+    font-size:clamp(22px,6.1vw,40px)
+  }
+}
