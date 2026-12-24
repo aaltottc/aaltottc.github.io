@@ -67,13 +67,9 @@
 - id: faq.racket.answer
   translation: Et. Meiltä saa mailoja lainaan jokaisella vuorolla!
 - id: faq.membership.question
-  translation: Voinko liittyä jäseneksi?
+  translation: Voinko liittyä mukaan?
 - id: faq.membership.answer
-  translation: "Kyllä! Kaikki Aalto-yhteisöön kuuluvat ovat tervetulleita: opiskelijat, henkilökunta, alumnit ja kaikki Aalto-henkiset. Aalto-yliopiston ylioppilaskunnan (AYY) jäsenet voivat liittyä Aalto-jäseninä ja muut ulkopuolisina jäseninä."
-- id: faq.updates.question
-  translation: Miten pääsen mukaan?
-- id: faq.updates.answer
-  translation: Liity Telegram-ryhmäämme ja tule jäseneksi! Viikoittaisista vuoroista ja tapahtumista ilmoitetaan Telegramissa.
+  translation: "Kyllä! Kaikki Aalto-yhteisöön kuuluvat ovat tervetulleita: opiskelijat, henkilökunta, alumnit ja kaikki Aalto-henkiset. Aalto-yliopiston ylioppilaskunnan (AYY) jäsenet voivat liittyä Aalto-jäseninä ja muut ulkopuolisina jäseninä. Liity [Telegram-ryhmäämme](TELEGRAM) ja [tule jäseneksi](MEMBERSHIP)! Viikoittaisista peleistä ja tapahtumista ilmoitetaan Telegramissa."
 - id: contact.title
   translation: Yhteystiedot
 - id: contact.lead

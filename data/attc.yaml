@@ -21,5 +21,3 @@ faq:
     answerKey: faq.racket.answer
   - questionKey: faq.membership.question
     answerKey: faq.membership.answer
-  - questionKey: faq.updates.question
-    answerKey: faq.updates.answer

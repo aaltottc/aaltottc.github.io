@@ -69,11 +69,7 @@
 - id: faq.membership.question
   translation: Kan jag gå med?
 - id: faq.membership.answer
-  translation: "Ja! Alla i Aaltogemenskapen är välkomna: studerande, personal, alumner och alla med Aaltoanknytning. Medlemmar i Aalto-universitetets studentkår (AYY) kan gå med som Aaltomedlemmar och övriga som externa medlemmar."
-- id: faq.updates.question
-  translation: Hur går jag med?
-- id: faq.updates.answer
-  translation: Gå med i vår Telegramgrupp och bli medlem! Information om veckans speltillfällen och evenemang publiceras på Telegram.
+  translation: "Ja! Alla i Aaltogemenskapen är välkomna: studerande, personal, alumner och alla med Aaltoanknytning. Medlemmar i Aalto-universitetets studentkår (AYY) kan gå med som Aaltomedlemmar och övriga som externa medlemmar. Gå med i vår [Telegramgrupp](TELEGRAM) och [bli medlem](MEMBERSHIP)! Information om veckans speltillfällen och evenemang publiceras på Telegram."
 - id: contact.title
   translation: Kontakt
 - id: contact.lead

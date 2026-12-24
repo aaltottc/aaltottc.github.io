@@ -69,11 +69,7 @@
 - id: faq.membership.question
   translation: Can I join?
 - id: faq.membership.answer
-  translation: 'Yes! Everyone in the Aalto community is welcome. Students, staff, alumni and all Aalto minded people alike. Aalto University Student Union (AYY) members can join as Aalto members and everyone else as external members.'
-- id: faq.updates.question
-  translation: How do I join?
-- id: faq.updates.answer
-  translation: Join our Telegram group and become a member! Weekly sessions and events are announced on our telegram.
+  translation: 'Yes! Everyone in the Aalto community is welcome. Students, staff, alumni and all Aalto minded people alike. Aalto University Student Union (AYY) members can join as Aalto members and everyone else as external members. Join our [Telegram](TELEGRAM) group and [become a member](MEMBERSHIP)! Weekly sessions and events are announced on our telegram.'
 - id: contact.title
   translation: Contact
 - id: contact.lead

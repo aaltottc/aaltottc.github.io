@@ -2,10 +2,21 @@
   <div class="wrap split">
     <h2>{{ i18n "faq.title" }}</h2>
     <div class="qs">
+      {{ $social := hugo.Data.social }}
       {{ range hugo.Data.attc.faq }}
         <details>
           <summary>{{ i18n .questionKey }}</summary>
-          <p>{{ i18n .answerKey }}</p>
+          {{ $answer := i18n .answerKey }}
+
+          {{ range $social }}
+            {{ $key := printf `\(%s\)` (upper .name) }}
+            {{ $url := .url }}
+            {{ $pattern := printf `\[([^\]]+)\]%s` $key }}
+            {{ $replacement := printf `[$1](%s)` $url }}
+            {{ $answer = replaceRE $pattern $replacement $answer }}
+          {{ end }}
+
+          {{ $answer | markdownify }}
         </details>
       {{ end }}
     </div>
