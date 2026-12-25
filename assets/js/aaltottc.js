@@ -148,9 +148,9 @@
     element.style.transform = `translate(${mix(from.x, to.x, scaleAmount).toFixed(2)}px,${mix(from.y, to.y, amount).toFixed(2)}px) scale(${scale.toFixed(4)})`;
   }
   function updateBrand() {
-    if (!geometry || reducedMotion.matches || !floatingLogo || !floatingName) return;
+    if (!geometry || !floatingLogo || !floatingName) return;
     const hit = Math.max(40, geometry.heroLogo.y - geometry.headerLogo.y, geometry.heroName.y - geometry.headerName.y);
-    const q = clamp(scrollY / (hit * 0.9), 0, 1);
+    const q = reducedMotion.matches ? 0 : clamp(scrollY / (hit * 0.9), 0, 1);
     root.classList.toggle('brand-scrolling', q > 0.01);
     root.classList.toggle('brand-at-header', q >= 0.995);
     const eased = 1 - (1 - q) * (1 - q);
@@ -199,12 +199,7 @@
   }
   function measureBrand() {
     fitHeader();
-    if (reducedMotion.matches) {
-      root.classList.add('reduced-motion');
-      updateRally();
-      return;
-    }
-    root.classList.remove('reduced-motion');
+    root.classList.toggle('reduced-motion', reducedMotion.matches);
     if (!hero || !heroLogoTarget || !heroNameTarget || !headerLogoTarget || !headerNameTarget || !floatingLogo || !floatingName || !bar) return;
     geometry = {
       heroLogo: rect(heroLogoTarget, true),
